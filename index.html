@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Universo</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Pantalla de Inicio */
+        #pantalla-inicio {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+            z-index: 100;
+            transition: opacity 1.5s ease;
+        }
+
+        .boton-magico {
+            padding: 15px 30px;
+            font-size: 20px;
+            color: #fff;
+            background: none;
+            border: 1px solid #ffffff55;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .boton-magico:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* Contenedor de la Galaxia */
+        #universo {
+            width: 100%;
+            height: 100%;
+            display: none; /* Se activa al dar clic */
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Texto que flota sobre la galaxia */
+        #mensaje-final {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-align: center;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 3s ease;
+            pointer-events: none;
+            width: 80%;
+        }
+
+        h1 { font-size: 3rem; color: #ffb7c5; text-shadow: 0 0 20px #000; }
+        p { font-size: 1.5rem; text-shadow: 0 0 10px #000; }
+    </style>
+</head>
+<body>
+
+    <div id="pantalla-inicio">
+        <button class="boton-magico" onclick="abrirGalaxia()">Hazme clic ✨</button>
+    </div>
+
+    <div id="universo">
+        <iframe src="https://baque2005.github.io/public-files/files/1770515861577_galaxia.html"></iframe>
+        
+        <div id="mensaje-final">
+            <h1>Eres mi universo</h1>
+            <p>Gracias por brillar siempre en mi vida.</p>
+        </div>
+    </div>
+
+    <script>
+        function abrirGalaxia() {
+            // Desvanecer inicio
+            document.getElementById('pantalla-inicio').style.opacity = '0';
+            
+            setTimeout(() => {
+                document.getElementById('pantalla-inicio').style.display = 'none';
+                document.getElementById('universo').style.display = 'block';
+                
+                // Mostrar el texto después de que empiece la animación
+                setTimeout(() => {
+                    document.getElementById('perdoname por todo :c').style.opacity = '1';
+                }, 2000);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
